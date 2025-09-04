@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Поиск книги</title>
+</head>
+<body>
+
+<h3 th:style="'color:darkslategray'">BIBLIOTEKA</h3>
+
+<hr/>
+
+<form th:action="@{/Kniga}" method="GET">
+    <input type="text" name="search" placeholder="Введите поисковый запрос">
+    <button type="submit">
+        <span th:text="Поиск"></span>
+    </button>
+</form>
+
+<hr/>
+
+<div th:each="x : ${knigi}">
+    <a th:style="'color:darkslategrey'" th:text="${x.getName() + ' | ' + x.getAvtor()+ ' | ' + x.getYear()}"
+       th:href="@{Kniga/{id}(id=${(x.getId())})}"> </a>
+</div>
+
+<hr/>
+
+<form th:method="GET" th:action="@{/Kniga/add}">
+    <input type="submit" value="Добавить книгу">
+</form>
+
+<br/>
+
+<form th:method="GET" th:action="@{/menu}">
+    <input type="submit" value="Меню">
+</form>
+
+</body>
+</html>

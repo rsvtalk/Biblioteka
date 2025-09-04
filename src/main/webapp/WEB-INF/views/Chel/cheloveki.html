@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Список читателей</title>
+</head>
+<body>
+
+<h3 th:style="'color:darkslategray'">BIBLIOTEKA</h3>
+
+<hr/>
+
+<form th:action="@{/chelovek}" method="GET">
+    <input type="text" name="search" placeholder="Введите поисковый запрос">
+    <button type="submit">
+        <span th:text="Поиск"></span>
+    </button>
+</form>
+
+<hr/>
+
+<div th:each="x : ${chel}">
+    <a th:style="'color:midnightblue'" th:text="${x.getFio() + ' | ' + x.getYear()}"
+        th:href="@{chelovek/{id}(id=${(x.getId())})}"> fio + year</a>
+</div>
+
+<hr/>
+
+<span th:each="i : ${#numbers.sequence(0, chel.totalPages - 1)}">
+        <a th:if="${i != chel.number}"
+           th:href="@{/chelovek(page=${i}, size=${chel.size})}"
+           th:style="'color:DarkSlateGrey'" th:text="${i + 1}"></a>
+        <span th:unless="${i != chel.number}"
+              th:style="'color:OrangeRed'" th:text="${i + 1}"></span>
+</span>
+
+<hr/>
+
+<form th:method="GET" th:action="@{/chelovek/add}">
+    <input type="submit" value="Добавить читателя">
+</form>
+
+<br/>
+
+<form th:method="GET" th:action="@{/menu}">
+    <input type="submit" value="Меню">
+</form>
+
+</body>
+</html>

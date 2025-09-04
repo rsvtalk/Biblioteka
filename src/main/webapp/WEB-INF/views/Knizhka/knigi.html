@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Список книг</title>
+</head>
+<body>
+
+<h3 th:style="'color:darkslategray'">BIBLIOTEKA</h3>
+
+<hr/>
+
+<form th:action="@{/Kniga}" method="GET">
+    <input type="text" name="search" placeholder="Введите поисковый запрос">
+    <button type="submit">
+        <span th:text="Поиск"></span>
+    </button>
+</form>
+
+<hr/>
+
+<div th:each="x : ${knigi}">
+    <a th:style="'color:darkslategray'" th:text="${x.getName() + ' | ' + x.getAvtor()+ ' | ' + x.getYear()}"
+       th:href="@{Kniga/{id}(id=${(x.getId())})}"> </a>
+</div>
+
+<hr/>
+
+<span th:each="i : ${#numbers.sequence(0, knigi.totalPages - 1)}">
+        <a th:if="${i != knigi.number}"
+           th:href="@{/Kniga(page=${i}, size=${knigi.size})}"
+           th:style="'color:DarkSlateGrey'" th:text="${i + 1}"></a>
+        <span th:unless="${i != knigi.number}"
+              th:style="'color:OrangeRed'" th:text="${i + 1}"></span>
+</span>
+
+<form th:action="@{/Kniga/toggle-sort}" method="POST">
+    <button type="submit">
+        <span th:text="${isYearSort} ? 'Сортировать по названию'
+              : 'Сортировать по году'"></span>
+    </button>
+</form>
+
+<hr/>
+
+<form th:method="GET" th:action="@{/Kniga/add}">
+    <input type="submit" value="Добавить книгу">
+</form>
+
+<br/>
+
+<form th:method="GET" th:action="@{/menu}">
+    <input type="submit" value="Меню">
+</form>
+
+</body>
+</html>

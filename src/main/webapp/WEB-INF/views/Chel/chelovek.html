@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="'Читатель ' + ${chel.getFio()}"></title>
+</head>
+<body>
+
+<h3 th:style="'color:darkslategray'">BIBLIOTEKA</h3>
+
+<hr/>
+
+<a th:text="${'ФИО: ' + chel.getFio()}"></a>
+<br/>
+<a th:text="${'Год: ' + chel.getYear()}"></a>
+
+<br/>
+<hr/>
+
+<div th:if="${knigi.isEmpty()}">
+    <p> Книги не выдавались </p>
+</div>
+
+<div th:if="${!knigi.isEmpty()}">
+    <p>Книги выданы: </p>
+    <p th:each="x : ${knigi}" >
+        <a th:style="${x.isOverdue()} ? 'color:darkred' : 'color:darkslategray'" th:text="${x.getName()}" th:href="@{/Kniga/{id}(id=${x.getId()})}"></a>
+    </p>
+</div>
+
+<hr/>
+
+<form th:method="GET" th:action="@{/chelovek/{id}/edit(id=${chel.getId()})}">
+    <input type="submit" value="Изменить">
+</form>
+
+<br/>
+
+<form th:method="DELETE" th:action="@{/chelovek/{id}(id=${chel.getId()})}">
+    <input type="submit" value="Удалить">
+</form>
+
+<hr/>
+
+<form th:method="GET" th:action="@{/menu}">
+    <input type="submit" value="Меню">
+</form>
+
+</body>
+</html>

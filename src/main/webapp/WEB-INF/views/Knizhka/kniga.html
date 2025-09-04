@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="'Книга ' + ${kniga.getName()} + ' / ' + ${kniga.getAvtor()}"></title>
+</head>
+<body>
+
+<h3 th:style="'color:darkslategray'">BIBLIOTEKA</h3>
+
+<hr/>
+
+<a th:text="${'Название: ' + kniga.getName()}"></a>
+<br/>
+<a th:text="${'Автор: ' + kniga.getAvtor()}"></a>
+<br/>
+<a th:text="${'Год: ' + kniga.getYear()}"></a>
+
+<br/>
+<hr/>
+
+<div th:if="${owner}">
+    <span>Книга занята: </span>
+    <a th:style="'color:midnightblue'" th:text="${owner.getFio()}" th:href="@{/chelovek/{id}(id=${owner.getId()})}"/>
+    <br/><br/>
+    <form th:method="PATCH" th:action="@{/Kniga/{id}/release(id=${kniga.getId()})}">
+        <input type="submit" value="Освободить">
+    </form>
+</div>
+
+<div th:if="${owners}">
+    <p>Книга свободна</p>
+
+    <form th:method="PATCH" th:action="@{/Kniga/{id}/change(id=${kniga.getId()})}">
+        <label for="kn"> Назначить: </label>
+        <select th:object="${xxx}" th:field="*{id}" id="kn">
+            <option th:each="x : ${owners}" th:value="${x.getId()}" th:text="${x.getFio()}"></option>
+        </select>
+        <input type="submit" value="Назначить">
+    </form>
+
+</div>
+
+<hr/>
+
+<form th:method="GET" th:action="@{/Kniga/{id}/edit(id=${kniga.getId()})}">
+    <input type="submit" value="Изменить">
+</form>
+
+<br/>
+
+<form th:method="DELETE" th:action="@{/Kniga/{id}(id=${kniga.getId()})}">
+    <input type="submit" value="Удалить">
+</form>
+
+<hr/>
+
+<form th:method="GET" th:action="@{/menu}">
+    <input type="submit" value="Меню">
+</form>
+
+</body>
+</html>

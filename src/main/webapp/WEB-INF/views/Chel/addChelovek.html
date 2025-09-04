@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавление читателя</title>
+</head>
+<body>
+
+<h3 th:style="'color:darkslategray'">BIBLIOTEKA</h3>
+
+<hr/>
+<br/>
+
+<form th:method="POST" th:action="@{/chelovek}" th:object="${chel}">
+    <label for="a">ФИО</label>
+    <input type="text" th:field="*{fio}" id="a"/>
+    <div style="color:red" th:if="${#fields.hasErrors('fio')}" th:errors="*{fio}"></div>
+    <br/>
+    <label for="b">Год</label>
+    <input type="text" th:field="*{year}" id="b"/>
+    <div style="color:red" th:if="${#fields.hasErrors('year')}" th:errors="*{year}"></div>
+    <br/><br/>
+    <input type="submit" value="Добавить"/>
+</form>
+
+<hr/>
+
+<form th:method="GET" th:action="@{/menu}">
+    <input type="submit" value="Меню">
+</form>
+
+</body>
+</html>

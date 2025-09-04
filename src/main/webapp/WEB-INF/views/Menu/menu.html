@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>МЕНЮ</title>
+</head>
+<body>
+
+<h3 th:style="'color:darkslategray'">BIBLIOTEKA</h3>
+
+<hr/>
+
+<form th:method="GET" th:action="@{/chelovek}">
+    <input type="submit" value="Читатели">
+</form>
+
+<br/>
+
+<form th:method="GET" th:action="@{/Kniga}">
+    <input type="submit" value="Книги">
+</form>
+
+<hr/>
+
+<form th:method="GET" th:action="@{/credits}">
+    <input type="submit" value="credits...">
+</form>
+
+</body>
+</html>
